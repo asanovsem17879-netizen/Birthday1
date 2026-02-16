@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>С Днём Рождения!</title>
+    <style>
+        :root {
+            --primary-color: #ff4081;
+            --bg-color: #fff5f8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden; /* Чтобы конфетти не создавало прокрутку */
+        }
+
+        /* Контейнер для конфетти */
+        #confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Чтобы можно было кликать сквозь конфетти */
+            z-index: 9999;
+        }
+
+        .confetti {
+            position: absolute;
+            top: -10px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff7eb3 0%, #ff758c 100%);
+            color: white;
+            padding: 40px 20px 60px;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+            position: relative;
+        }
+
+        h1 { font-size: 2.2rem; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: -30px auto 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .music-box {
+            background: white;
+            padding: 15px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(255, 64, 129, 0.2);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        audio { width: 100%; height: 35px; }
+
+        .main-card, .photo-item {
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .main-card img, .photo-item img {
+            width: 100%;
+            border-radius: 15px;
+            display: block;
+        }
+
+        .caption {
+            padding: 15px 0 0;
+            font-size: 1.1rem;
+            color: #ad1457;
+            font-weight: 600;
+        }
+
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            color: #888;
+        }
+
+        /* Адаптив */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="confetti-container"></div>
+
+    <header>
+        <h1>С Днём Рождения! ✨</h1>
+        <p>Пусть этот день будет волшебным</p>
+    </header>
+
+    <div class="container">
+        <div class="music-box">
+            <audio controls>
+                <source src="music.mp3" type="audio/mpeg">
+            </audio>
+            <div style="font-size: 0.8rem; color: #ff4081; margin-top: 5px;">Включи музыку для настроения! 🎵</div>
+        </div>
+
+        <div class="main-card">
+            <img src="cake.jpg" alt="Торт">
+            <div class="caption">Время загадывать желания! 🎂</div>
+        </div>
+
+        <div class="photo-item">
+            <img src="yurt.jpg" alt="Юрта">
+            <div class="caption">Тепла и уюта в каждом дне 🏠</div>
+        </div>
+
+        <div class="photo-item">
+            <img src="couple.jpg" alt="Вместе">
+            <div class="caption">Счастье в каждом моменте ❤️</div>
+        </div>
+
+        <div class="photo-item">
+            <img src="child.jpg" alt="Ребенок">
+            <div class="caption">Растим радость вместе ❄️</div>
+        </div>
+    </div>
+    <footer>
+        <p>Создано с любовью ❤️ 2026</p>
+    </footer>
+
+    <script>
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            const colors = ['#ff4081', '#ffeb3b', '#4caf50', '#2196f3', '#9c27b0', '#ff9800'];
+            
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            
+            // Рандомные настройки
+            const size = Math.random() * 10 + 5 + 'px';
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 3 + 2 + 's';
+            const shape = Math.random() > 0.5 ? '50%' : '0%'; // Круг или квадрат
+
+            confetti.style.width = size;
+            confetti.style.height = size;
+            confetti.style.backgroundColor = color;
+            confetti.style.left = left;
+            confetti.style.borderRadius = shape;
+            confetti.style.animationDuration = duration;
+            confetti.style.opacity = Math.random();
+
+            container.appendChild(confetti);
+
+            // Удаляем частицу после падения
+            setTimeout(() => {
+                confetti.remove();
+            }, parseFloat(duration) * 1000);
+        }
+
+        // Создаем конфетти бесконечно каждые 200 миллисекунд
+        setInterval(createConfetti, 200);
+    </script>
+</body>
+</html>
